@@ -1,0 +1,12 @@
+.env
+*.env
+!.env.example
+garage.toml
+id_ed25519*
+*.key
+*.pem
+*.sql
+*.sql.gz
+data/
+html/
+db/
