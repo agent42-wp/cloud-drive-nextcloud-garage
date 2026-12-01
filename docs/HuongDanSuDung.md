@@ -32,7 +32,6 @@
 2. Truy cập địa chỉ **`https://drive.minhnguyen-dev.id.vn`** (kiểm tra biểu tượng ổ khóa HTTPS hợp lệ trên thanh địa chỉ).
 3. Nhập **Tên đăng nhập** và **Mật khẩu** do quản trị viên cấp, sau đó bấm **Log in**.
 
-*(Gợi ý cho thành viên 2: Chèn ảnh chụp màn hình đăng nhập tại `https://drive.minhnguyen-dev.id.vn`)*
 
 ### Bước 2: Đổi mật khẩu ngay sau lần đăng nhập đầu tiên
 1. Bấm vào **biểu tượng ảnh đại diện (Avatar)** ở góc trên cùng bên phải màn hình.
@@ -56,7 +55,6 @@ Toàn bộ thao tác lưu trữ thực hiện tại thẻ **Files** (biểu tư�
   * Bấm trực tiếp vào tệp ảnh, PDF hoặc văn bản để xem nhanh ngay trên trình duyệt.
   * Bấm biểu tượng **ba chấm (`...`)** ở cuối dòng tên tệp để mở menu thao tác: **Download** (Tải xuống), **Rename** (Đổi tên), **Move or copy** (Di chuyển/Sao chép) hoặc **Delete file** (Xóa tệp).
 
-*(Gợi ý cho thành viên 2: Chèn ảnh chụp giao diện quản lý tệp và menu thao tác)*
 
 ---
 
@@ -73,7 +71,6 @@ Cloud Drive hỗ trợ hai hình thức chia sẻ: chia sẻ nội bộ cho thà
    * **Set expiration date:** Đặt ngày tự động hết hạn cho liên kết.
    * **Unshare:** Thu hồi liên kết ngay lập tức khi không còn nhu cầu chia sẻ.
 
-*(Gợi ý cho thành viên 2: Chèn ảnh chụp khung thiết lập liên kết chia sẻ có đặt mật khẩu và hạn dùng)*
 
 ---
 
@@ -131,5 +128,5 @@ Khi nghi ngờ dịch vụ chậm hoặc không truy cập được, bạn mở 
 | Mở được web nhưng không tải lên/tải xuống được tệp | Tầng lưu trữ đang bảo trì hoặc gặp sự cố tạm thời | Kiểm tra đèn trạng thái **Garage S3 Storage** tại `status.minhnguyen-dev.id.vn` và chờ hệ thống hồi phục |
 
 ### Kênh liên hệ hỗ trợ quản trị
-* **Email hỗ trợ:** `<dien-email-nhom@example.com>`
+* **Email hỗ trợ:** `danghungthinh182@gmail.com`
 * **Thời gian phản hồi:** Trong vòng 30 phút đối với sự cố gián đoạn dịch vụ; trong vòng 24 giờ đối với yêu cầu cấp mới tài khoản hoặc thay đổi hạn mức.
