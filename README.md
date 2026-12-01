@@ -7,15 +7,15 @@
 
 ## 1. Thông tin nhóm & Dịch vụ
 
-* **Thành viên thực hiện:**
-  * `2324802010261` – Nhóm trưởng (Hạ tầng ảo hóa, mạng 2 vùng, Garage S3, Nextcloud, sao lưu & giám sát)
-  * `2324802010354` – Thành viên (Cấu hình bảo mật, Fail2ban, tài liệu hướng dẫn sử dụng, hậu kiểm & kiểm thử)
-* **Dịch vụ công bố:**
-  * Ứng dụng lưu trữ đám mây: `https://drive.minhnguyen-dev.id.vn`
-  * Trang trạng thái & SLO: `https://status.minhnguyen-dev.id.vn`
-* **Mô hình dịch vụ:**
-  * Tầng người dùng cuối: **SaaS** (Nextcloud)
-  * Tầng lưu trữ đối tượng: **IaaS** (Garage S3)
+- **Thành viên thực hiện:**
+  - `2324802010261 - Nguyễn Minh Khôi` – Nhóm trưởng (Hạ tầng ảo hóa, mạng 2 vùng, Garage S3, Nextcloud, sao lưu & giám sát)
+  - `2324802010354 - Đặng Hưng Thịnh` – Thành viên (Cấu hình bảo mật, Fail2ban, tài liệu hướng dẫn sử dụng, hậu kiểm & kiểm thử)
+- **Dịch vụ công bố:**
+  - Ứng dụng lưu trữ đám mây: `https://drive.minhnguyen-dev.id.vn`
+  - Trang trạng thái & SLO: `https://status.minhnguyen-dev.id.vn`
+- **Mô hình dịch vụ:**
+  - Tầng người dùng cuối: **SaaS** (Nextcloud)
+  - Tầng lưu trữ đối tượng: **IaaS** (Garage S3)
 
 ---
 
@@ -46,10 +46,10 @@ Hệ thống được tách thành **2 vùng mạng riêng biệt** trên Hyper-
 
 ### Bảng quy hoạch máy chủ ảo
 
-| Tên VM / Hostname | Hệ điều hành | Cấu hình | Vùng mạng & IP tĩnh | Vai trò |
-| :--- | :--- | :--- | :--- | :--- |
-| `app01-2324802010261` | Ubuntu Server 24.04 LTS | 2 vCPU, Dynamic RAM 2–4 GB, OS 30 GB | `vSwitch-Service` (`10.10.10.10/24`) | Chạy Nextcloud, PostgreSQL, Redis, Uptime Kuma, `cloudflared` |
-| `stor01-2324802010261` | Ubuntu Server 24.04 LTS | 2 vCPU, Dynamic RAM 1–2 GB, OS 20 GB + Data 70 GB | `vSwitch-Data` (`10.10.20.20/24`) | Chạy Garage S3 Object Storage, lưu trữ dữ liệu & bản sao DB |
+| Tên VM / Hostname      | Hệ điều hành            | Cấu hình                                          | Vùng mạng & IP tĩnh                  | Vai trò                                                       |
+| :--------------------- | :---------------------- | :------------------------------------------------ | :----------------------------------- | :------------------------------------------------------------ |
+| `app01-2324802010261`  | Ubuntu Server 26.04 LTS | 2 vCPU, Dynamic RAM 2–4 GB, OS 30 GB              | `vSwitch-Service` (`10.10.10.10/24`) | Chạy Nextcloud, PostgreSQL, Redis, Uptime Kuma, `cloudflared` |
+| `stor01-2324802010261` | Ubuntu Server 26.04 LTS | 2 vCPU, Dynamic RAM 1–2 GB, OS 20 GB + Data 70 GB | `vSwitch-Data` (`10.10.20.20/24`)    | Chạy Garage S3 Object Storage, lưu trữ dữ liệu & bản sao DB   |
 
 ---
 
@@ -89,12 +89,12 @@ Hệ thống được tách thành **2 vùng mạng riêng biệt** trên Hyper-
 
 ## 4. Yêu cầu chuẩn bị
 
-* **Máy chủ vật lý / Laptop:** Hỗ trợ ảo hóa (Intel VT-x / AMD-V), RAM tối thiểu 8 GB (khuyến nghị 16 GB), ổ cứng trống tối thiểu 100 GB, cài đặt **Microsoft Hyper-V**.
-* **Tên miền & DNS:** 1 tên miền `.id.vn` (ví dụ `minhnguyen-dev.id.vn`) đã trỏ Nameserver sang **Cloudflare**.
-* **Tài khoản dịch vụ hỗ trợ (miễn phí):**
-  * **Cloudflare:** Dùng cho DNS và Cloudflare Tunnel (`cloudflared`).
-  * **Tailscale:** Dùng cho mạng quản trị VPN nội bộ (ACL phân quyền `group:admin`).
-  * **Telegram Bot:** Tạo qua `@BotFather` để nhận cảnh báo từ Uptime Kuma.
+- **Máy chủ vật lý / Laptop:** Hỗ trợ ảo hóa (Intel VT-x / AMD-V), RAM tối thiểu 8 GB (khuyến nghị 16 GB), ổ cứng trống tối thiểu 100 GB, cài đặt **Microsoft Hyper-V**.
+- **Tên miền & DNS:** 1 tên miền `.id.vn` (ví dụ `minhnguyen-dev.id.vn`) đã trỏ Nameserver sang **Cloudflare**.
+- **Tài khoản dịch vụ hỗ trợ (miễn phí):**
+  - **Cloudflare:** Dùng cho DNS và Cloudflare Tunnel (`cloudflared`).
+  - **Tailscale:** Dùng cho mạng quản trị VPN nội bộ (ACL phân quyền `group:admin`).
+  - **Telegram Bot:** Tạo qua `@BotFather` để nhận cảnh báo từ Uptime Kuma.
 
 ---
 
@@ -108,7 +108,7 @@ Mở **PowerShell (Run as Administrator)** trên máy chủ Hyper-V (`hyperv-cor
    ```powershell
    .\hyperv\setup-network-acl.ps1
    ```
-2. Tạo 2 máy ảo Ubuntu Server 24.04 LTS (Generation 2) gắn tên `app01-2324802010261` (nối vào `vSwitch-Service`) và `stor01-2324802010261` (nối vào `vSwitch-Data`, gắn thêm 1 ổ đĩa VHDX riêng cho dữ liệu Garage).
+2. Tạo 2 máy ảo Ubuntu Server 26.04 LTS (Generation 2) gắn tên `app01-2324802010261` (nối vào `vSwitch-Service`) và `stor01-2324802010261` (nối vào `vSwitch-Data`, gắn thêm 1 ổ đĩa VHDX riêng cho dữ liệu Garage).
 3. Cấu hình IP tĩnh trong `/etc/netplan/50-cloud-init.yaml` trên từng VM (`10.10.10.10/24` gw `10.10.10.1` cho `app01`; `10.10.20.20/24` gw `10.10.20.1` cho `stor01`), sau đó chạy `sudo netplan apply`.
 4. Cài đặt **Docker Engine**, **Docker Compose** và **Tailscale** trên cả 2 VM, đưa cả 2 máy vào Tailnet với tag tương ứng (`tag:app` và `tag:storage`).
 5. Tạo tài khoản `sudo` riêng cho từng thành viên kèm khóa SSH Ed25519 và áp dụng **Hyper-V Extended Port ACL** (đã có trong `hyperv/setup-network-acl.ps1`) để chỉ cho phép `10.10.10.10` gọi TCP cổng `3900` của `stor01`.
@@ -125,9 +125,9 @@ Mở **PowerShell (Run as Administrator)** trên máy chủ Hyper-V (`hyperv-cor
    cp /path/to/repo/stor01/garage.toml.example garage.toml
    ```
 3. Sinh `rpc_secret` (`openssl rand -hex 32`) và `metrics_token`, điền vào `garage.toml`, đảm bảo cấu hình bind đúng địa chỉ nội bộ:
-   * `rpc_bind_addr = "127.0.0.1:3901"`
-   * `api_bind_addr = "10.10.20.20:3900"`
-   * `admin_bind_addr = "127.0.0.1:3903"`
+   - `rpc_bind_addr = "127.0.0.1:3901"`
+   - `api_bind_addr = "10.10.20.20:3900"`
+   - `admin_bind_addr = "127.0.0.1:3903"`
 4. Khóa quyền tệp cấu hình và khởi chạy Garage:
    ```bash
    chmod 600 garage.toml
@@ -184,12 +184,12 @@ Mở **PowerShell (Run as Administrator)** trên máy chủ Hyper-V (`hyperv-cor
    ```
 2. **Cài đặt `cloudflared` trên `app01`:** Vào Cloudflare Dashboard → **Networking → Tunnels → Create a tunnel**, chạy lệnh cài đặt kèm token trên `app01`.
 3. **Khai báo 2 Routes (Published application):**
-   * `drive.minhnguyen-dev.id.vn` → `http://127.0.0.1:8080`
-   * `status.minhnguyen-dev.id.vn` → `http://127.0.0.1:3001`
+   - `drive.minhnguyen-dev.id.vn` → `http://127.0.0.1:8080`
+   - `status.minhnguyen-dev.id.vn` → `http://127.0.0.1:3001`
 4. **Cấu hình giám sát & cảnh báo:** Truy cập `https://status.minhnguyen-dev.id.vn`, kết nối Telegram Bot trong **Settings → Notifications**, tạo 2 monitor:
-   * `Nextcloud Drive`: `HTTP(s) - Keyword` trỏ `https://drive.minhnguyen-dev.id.vn/status.php`, keyword `"installed":true`.
-   * `Garage S3 Storage`: `TCP Port` trỏ `10.10.20.20:3900`.
-   * Tạo **Status Page** công khai kèm mô tả SLO và đặt làm **Entry Page**.
+   - `Nextcloud Drive`: `HTTP(s) - Keyword` trỏ `https://drive.minhnguyen-dev.id.vn/status.php`, keyword `"installed":true`.
+   - `Garage S3 Storage`: `TCP Port` trỏ `10.10.20.20:3900`.
+   - Tạo **Status Page** công khai kèm mô tả SLO và đặt làm **Entry Page**.
 
 ---
 
@@ -198,8 +198,8 @@ Mở **PowerShell (Run as Administrator)** trên máy chủ Hyper-V (`hyperv-cor
 Thực hiện trên cả 2 VM:
 
 1. **Áp dụng UFW:**
-   * Trên `app01`: chạy `sudo bash app01/ufw-rules.sh` (chặn mặc định chiều vào, chỉ mở `22/tcp` trên giao diện `tailscale0`).
-   * Trên `stor01`: chạy `sudo bash stor01/ufw-rules.sh` (chặn mặc định chiều vào, chỉ mở `22/tcp` trên `tailscale0` và `3900/tcp` từ `10.10.10.10`).
+   - Trên `app01`: chạy `sudo bash app01/ufw-rules.sh` (chặn mặc định chiều vào, chỉ mở `22/tcp` trên giao diện `tailscale0`).
+   - Trên `stor01`: chạy `sudo bash stor01/ufw-rules.sh` (chặn mặc định chiều vào, chỉ mở `22/tcp` trên `tailscale0` và `3900/tcp` từ `10.10.10.10`).
 2. **Tự động cập nhật bản vá bảo mật:**
    ```bash
    sudo apt update && sudo apt install -y unattended-upgrades fail2ban
@@ -207,8 +207,8 @@ Thực hiện trên cả 2 VM:
    ```
 3. **Khóa cứng SSH:** Chép `app01/ssh-01-hardening.conf` vào `/etc/ssh/sshd_config.d/01-hardening.conf` trên cả 2 máy, kiểm tra bằng `sudo sshd -t` rồi chạy `sudo systemctl restart ssh`.
 4. **Kích hoạt Fail2ban:**
-   * Trên `app01`: chép `app01/fail2ban/nextcloud.conf` vào `/etc/fail2ban/filter.d/` và `app01/fail2ban/jail.local` vào `/etc/fail2ban/`, sau đó chạy `sudo systemctl enable --now fail2ban`.
-   * Trên `stor01`: chép `stor01/fail2ban-jail.local` vào `/etc/fail2ban/jail.local` rồi bật dịch vụ `fail2ban`.
+   - Trên `app01`: chép `app01/fail2ban/nextcloud.conf` vào `/etc/fail2ban/filter.d/` và `app01/fail2ban/jail.local` vào `/etc/fail2ban/`, sau đó chạy `sudo systemctl enable --now fail2ban`.
+   - Trên `stor01`: chép `stor01/fail2ban-jail.local` vào `/etc/fail2ban/jail.local` rồi bật dịch vụ `fail2ban`.
 
 ---
 
@@ -232,22 +232,22 @@ Thực hiện trên cả 2 VM:
 
 ## 6. Kiểm thử & Xác minh hệ thống
 
-* **Truy cập từ Internet (không bật VPN):** Mở `https://drive.minhnguyen-dev.id.vn` và `https://status.minhnguyen-dev.id.vn` qua mạng 4G để kiểm tra chứng chỉ HTTPS và chức năng tải tệp/chia sẻ.
-* **Quét cổng từ bên ngoài:**
+- **Truy cập từ Internet (không bật VPN):** Mở `https://drive.minhnguyen-dev.id.vn` và `https://status.minhnguyen-dev.id.vn` qua mạng 4G để kiểm tra chứng chỉ HTTPS và chức năng tải tệp/chia sẻ.
+- **Quét cổng từ bên ngoài:**
   ```bash
   nmap -Pn -sV -p 22,80,443,3900,8080,2220,2230 drive.minhnguyen-dev.id.vn
   ```
-  *(Các cổng `22`, `3900`, `2220`, `2230` đều ở trạng thái `filtered`; chỉ cổng HTTP/HTTPS của Cloudflare Proxy mở.)*
-* **Diễn tập sự cố:** Tắt tạm container Garage trên `stor01` (`docker compose stop`), xác nhận Uptime Kuma chuyển trạng thái đỏ và gửi cảnh báo về Telegram trong vòng 60–90 giây, sau đó bật lại (`docker compose start`) và kiểm tra hồi phục. Chi tiết xem tại `docs/Postmortem.md`.
+  _(Các cổng `22`, `3900`, `2220`, `2230` đều ở trạng thái `filtered`; chỉ cổng HTTP/HTTPS của Cloudflare Proxy mở.)_
+- **Diễn tập sự cố:** Tắt tạm container Garage trên `stor01` (`docker compose stop`), xác nhận Uptime Kuma chuyển trạng thái đỏ và gửi cảnh báo về Telegram trong vòng 60–90 giây, sau đó bật lại (`docker compose start`) và kiểm tra hồi phục. Chi tiết xem tại `docs/Postmortem.md`.
 
 ---
 
 ## 7. Cam kết SLO & Tài liệu tham khảo
 
-* **SLO vận hành:** Độ sẵn sàng $\ge 99{,}5\%$/tháng; thời gian phản hồi web trung bình $< 500\text{ ms}$; phát hiện sự cố $\le 2\text{ phút}$ (MTTD); RPO sao lưu tối đa 24 giờ.
-* **Tài liệu tham khảo:**
-  * Nextcloud Administration Manual – https://docs.nextcloud.com
-  * Garage S3 Documentation – https://garagehq.deuxfleurs.fr/documentation/
-  * Cloudflare Tunnel Documentation – https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
-  * Tailscale ACL Documentation – https://tailscale.com/kb/1018/acls
-  * Uptime Kuma Documentation – https://github.com/louislam/uptime-kuma
+- **SLO vận hành:** Độ sẵn sàng $\ge 99{,}5\%$/tháng; thời gian phản hồi web trung bình $< 500\text{ ms}$; phát hiện sự cố $\le 2\text{ phút}$ (MTTD); RPO sao lưu tối đa 24 giờ.
+- **Tài liệu tham khảo:**
+  - Nextcloud Administration Manual – https://docs.nextcloud.com
+  - Garage S3 Documentation – https://garagehq.deuxfleurs.fr/documentation/
+  - Cloudflare Tunnel Documentation – https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
+  - Tailscale ACL Documentation – https://tailscale.com/kb/1018/acls
+  - Uptime Kuma Documentation – https://github.com/louislam/uptime-kuma
